@@ -51,7 +51,7 @@ def index():
         # prepare data for prediction
         past_100_days = data_train.tail(100)
         final_df = pd.concat([past_100_days,data_test ],ignore_index = True)
-        input_data = scaler.fit_transform(final_df)
+        input_data = scaler.transform(final_df)
         
         x_test,y_test =[],[]
         
